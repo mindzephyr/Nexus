@@ -14,6 +14,7 @@ table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 5mm; font-size: 
 .box { background: #edf4fc; border-radius: 2.5mm; padding: 4mm 5mm; margin: 4mm 0 5mm; break-inside: avoid; } .box p:last-child { margin: 0; } .principle { font-size: 13.5pt; font-weight: 600; line-height: 1.4; color: #122033; }
 figure { margin: 4mm 0 6mm; break-inside: avoid; } figure img { width: 100%; display: block; border: .3mm solid #c9d4df; border-radius: 2mm; } figcaption { font-size: 8.9pt; color: #4a5864; margin-top: 1.8mm; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: .3mm solid #d3dce5; border-radius: 2.5mm; margin: 3mm 0 5mm; break-inside: avoid; } .stats div { padding: 3mm 4mm; border-left: .3mm solid #d3dce5; } .stats div:first-child { border: 0; } .stats b { display: block; font-size: 17pt; font-weight: 600; line-height: 1.25; } .stats span { font-size: 8.9pt; color: #4a5864; line-height: 1.35; display: block; }
+.title-line { font-size: 13pt; line-height: 1.4; color: #122033; margin-bottom: 4mm; }
 .todo { background: #fff0a8; color: #4d3500; padding: .5mm 2mm; font-weight: 600; }
 code { font: 9pt Consolas, monospace; background: #eef2f6; padding: .2mm 1.2mm; border-radius: 1mm; } pre { background: #eef2f6; border-radius: 2mm; padding: 3mm 4mm; font: 9pt/1.5 Consolas, monospace; break-inside: avoid; margin: 2mm 0 4mm; }
 .toc { columns: 2; list-style: none; padding: 0; } .toc li { margin-bottom: 1.5mm; } .toc a { color: #17222e; text-decoration: none; }

@@ -6,3 +6,6 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Course materials (not ours to publish)
+docs/Self-study*

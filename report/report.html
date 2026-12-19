@@ -9,17 +9,18 @@
   <div class="foot"><p>Final project report, December 2026</p><p>Source code: {{link}}</p><p>Research and education only. Not financial advice.</p></div>
 </section>
 
-<h2 style="margin-top:0">Summary</h2>
+<h2 id="s1" style="margin-top:0"><span>1</span>Project title</h2>
+<p class="title-line"><b>Project Nexus: a human-in-the-loop, multi-agent system for checking momentum stock trades</b></p>
 <p>Project Nexus helps an individual trader decide whether a promising chart is worth trading. Ordinary code screens the market, tests the pattern against history and sets the size and stop of the trade. Three AI agents then read the news and filings, argue about them and recommend one of three verdicts: keep, downgrade or veto. A person approves or rejects every trade and places the order themselves.</p>
 <div class="box"><p class="principle">The code decides every number, the AI reads and challenges, and the human executes.</p></div>
 <p>The system is built and runs on a laptop with a small local model, Nemotron 3 Nano 4B. On 14 invented test scenarios, the complete system with that model reached the expected outcome in {{model_pass}}. In a separate test, {{faults}} deliberately injected faults ended safely, with no alert sent.</p>
 <p>The results also show the limits of a small model. All four of its mistakes were too lenient, and its Challenger never disagreed with the Specialist. Nexus is therefore a working demonstration of a safe process, not a source of trading advice.</p>
 <h3>Contents</h3>
 <ul class="toc">
-  <li><a href="#s1">1. The problem and the intended user</a></li><li><a href="#s2">2. Goal and scope</a></li><li><a href="#s3">3. Final architecture</a></li><li><a href="#s4">4. How the design evolved</a></li><li><a href="#s5">5. Implementation</a></li><li><a href="#s6">6. Evaluation</a></li><li><a href="#s7">7. Safety, reliability and human oversight</a></li><li><a href="#s8">8. Limitations and future work</a></li><li><a href="#s9">9. Source code</a></li>
+  <li><a href="#s1">1. Project title</a></li><li><a href="#s2">2. Problem and user</a></li><li><a href="#s3">3. System goal and scope</a></li><li><a href="#s4">4. Final system architecture</a></li><li><a href="#s5">5. Design evolution across the program</a></li><li><a href="#s6">6. Implementation overview</a></li><li><a href="#s7">7. Evaluation and results</a></li><li><a href="#s8">8. Safety and reliability considerations</a></li><li><a href="#s9">9. Limitations and next steps</a></li><li><a href="#s10">10. Public GitHub repository</a></li>
 </ul>
 
-<h2 id="s1"><span>1</span>The problem and the intended user</h2>
+<h2 id="s2"><span>2</span>Problem and user</h2>
 <p>Momentum traders look for a small number of well-known chart setups. Finding them is repetitive. Checking each one properly means reading filings, news and event calendars, then working out a position size, often within minutes of the market opening. Three things go wrong under that pressure:</p>
 <ul>
   <li><b>Emotion.</b> Traders chase prices, take revenge trades after a loss, and hold losing positions for too long.</li>
@@ -27,9 +28,19 @@
   <li><b>Misplaced trust in AI.</b> Asked "should I buy this breakout?", a general chatbot may recall a catalyst that never happened and invent a stop price. Nothing checks either one.</li>
 </ul>
 <p><b>The intended user</b> is an individual trader who already follows a rules-based momentum or trend strategy, places their own orders, and wants a disciplined second opinion. Nexus is not meant for beginners seeking stock tips, or for automated trading.</p>
+<p><b>Why it matters.</b> A single unchecked trade can lose real money, and the warning sign is often in a filing the trader had no time to read. An assistant that invents facts makes this worse, because its mistakes sound confident. The trader needs help that is faster than reading everything alone, but that shows its evidence and never acts without them.</p>
 
-<h2 id="s2"><span>2</span>Goal and scope</h2>
+<h2 id="s3"><span>3</span>System goal and scope</h2>
 <p>The goal is to turn a list of stocks into a short list of checked, sized and explained trade ideas that a person can accept or reject with confidence.</p>
+<h3>What successful performance looks like</h3>
+<ul>
+  <li><b>Right verdicts.</b> Each test scenario reaches the outcome it was designed to produce: keep, downgrade, veto, or stopped earlier by the code.</li>
+  <li><b>Safe failures.</b> Every injected fault, such as a fake quote or a model outage, ends in a veto with no alert sent.</li>
+  <li><b>Real evidence.</b> Every quote behind a final verdict appears word for word in the gathered evidence, and no price, stop or share count comes from the model.</li>
+  <li><b>On time.</b> Each stock is finished within its time limit, 15 minutes with the local model, so the briefing arrives inside the approval window.</li>
+  <li><b>A person decides.</b> No trade is recorded as approved without a human action, and escalated trades need a written reason.</li>
+</ul>
+<h3>Boundaries and constraints</h3>
 <table class="nowrap"><thead><tr><th>In scope</th><th>Out of scope</th></tr></thead><tbody>
 <tr><td style="white-space:normal">Screening for five setups drawn from three published trading styles (Minervini, Qullamaggie and Bonde)</td><td>Placing, changing or cancelling orders</td></tr>
 <tr><td style="white-space:normal">Comparing a setup with similar past charts, and simulating the strategy</td><td>Predicting prices or promising returns</td></tr>
@@ -39,7 +50,7 @@
 </tbody></table>
 <p>The demonstration uses synthetic data: the companies, prices, news and filings are all invented. This makes the expected answers known in advance and the results repeatable.</p>
 
-<h2 id="s3"><span>3</span>Final architecture</h2>
+<h2 id="s4"><span>4</span>Final system architecture</h2>
 <p>Nexus is a pipeline with a debate in the middle. Each stock passes through the steps in Figure 1. Any of the first eight steps can stop a trade, which saves time and avoids asking a model about a trade that arithmetic has already ruled out.</p>
 <figure>
 <svg class="arch" viewBox="24 10 624 376" role="img" aria-label="Architecture diagram">
@@ -71,15 +82,18 @@
 <tr><td><b>Workflow</b></td><td>A LangGraph state graph runs each stock as its own thread. Its state is saved, so an approval can wait through a restart.</td></tr>
 <tr><td><b>MCP servers</b></td><td>Two servers, one for market data and one for backtesting, give every step its data through the Model Context Protocol. Each step can use only the tools on its own list, and no tool places orders.</td></tr>
 <tr><td><b>Risk engine</b></td><td>Plain arithmetic sets the entry, stop and share count and applies the portfolio limits.</td></tr>
-<tr><td><b>Agent trio</b></td><td>The Specialist gathers evidence and drafts a verdict. The Challenger looks for what it missed. If they disagree, the Specialist may reply once. The Arbitrator decides.</td></tr>
-<tr><td><b>Citation audit</b></td><td>Checks that each quote behind the final verdict appears word for word in the evidence. A failure becomes a veto.</td></tr>
-<tr><td><b>Three stores</b></td><td>Filings (Qdrant), chart patterns as 42-number fingerprints (LanceDB), and past verdicts with their outcomes (Qdrant).</td></tr>
-<tr><td><b>Ledger</b></td><td>A SQLite database keeps each verdict with its full reasoning, the open positions, and a journal of human decisions.</td></tr>
+<tr><td><b>Multi-agent trio</b></td><td>The Specialist gathers evidence and drafts a verdict. The Challenger looks for what it missed. If they disagree, the Specialist may reply once. The Arbitrator decides.</td></tr>
+<tr><td><b>Reasoning loop</b></td><td>Each agent runs a short, bounded loop of reason, act and observe, within a time limit and a budget of 150,000 tokens per stock. Tree-of-Thought reasoning was considered and rejected (section 5).</td></tr>
+<tr><td><b>Guardrails</b></td><td>The citation audit checks that each quote behind the final verdict appears word for word in the evidence; a failure becomes a veto. Further checks are listed in section 8.</td></tr>
+<tr><td><b>Retrieval and memory</b></td><td>Three stores: filings (Qdrant), chart patterns as 42-number fingerprints (LanceDB), and past verdicts with their outcomes (Qdrant). The agents are shown past losing trades on similar setups as context, not as citable evidence.</td></tr>
+<tr><td><b>Logging</b></td><td>A SQLite ledger keeps each verdict with its full reasoning, the open positions, alerts and a journal of human decisions. <code>nexus trace</code> prints the complete record of any one trade.</td></tr>
+<tr><td><b>Evaluation</b></td><td><code>nexus evaluate</code> runs the test scenarios and fault injections and writes a report (section 7). <code>nexus metrics</code> reports the safety measures from the ledger.</td></tr>
+<tr><td><b>Human intervention</b></td><td>Approval, rejection with a reason, a written reason for escalated trades, and a kill switch (section 8).</td></tr>
 <tr><td><b>Interfaces</b></td><td>A local web interface and a command line. Telegram and Discord connections exist in code but have not been tested live.</td></tr>
 </tbody></table>
 
-<h2 id="s4"><span>4</span>How the design evolved</h2>
-<p>The design grew through four documents, then changed again during implementation. Dates are those of the document files.</p>
+<h2 id="s5"><span>5</span>Design evolution across the program</h2>
+<p>The design grew through the program's checkpoints, recorded in four design documents, then changed again during implementation. Dates are those of the document files. The most important changes were the move from one agent to three, and the rule that any failure ends in a veto.</p>
 <table class="nowrap"><thead><tr><th>Stage</th><th>What changed</th><th>Why</th></tr></thead><tbody>
 <tr><td><b>System architecture</b><br>October 28</td><td>One reasoning agent inside a fixed pipeline, with MCP servers, three vector stores and human approval.</td><td>A chatbot alone cannot query live data, remember positions or enforce limits.</td></tr>
 <tr><td><b>Reasoning method</b><br>November 1</td><td>Tree of Thought was considered and rejected. The original short, bounded loop of reason, act and observe was confirmed.</td><td>There are only three possible answers and fixed checklists. The task is verification, not exploration, and a single trail is easier to audit.</td></tr>
@@ -92,17 +106,23 @@
   <li><b>Failures now always veto.</b> The first document said a failed model call should fall back to the calculated plan. The Safety Plan required a veto. The safer rule won.</li>
   <li><b>Risk is calculated before the debate.</b> An early diagram placed it afterwards. Calculating first means the agents can only keep, halve or cancel a plan that already exists.</li>
   <li><b>News is always searched by code.</b> In early logged runs the local model never searched the news, and once claimed there was none. The search is no longer left to the model.</li>
-  <li><b>All three agents see the playbook.</b> At first only the Specialist did, so the other two judged without knowing the rules. This may have contributed to the 30B model downgrading good trades. Section 6 shows that the change did not improve the 4B model.</li>
+  <li><b>All three agents see the playbook.</b> At first only the Specialist did, so the other two judged without knowing the rules. This may have contributed to the 30B model downgrading good trades. Section 7 shows that the change did not improve the 4B model.</li>
   <li><b>Quotes are chosen, not typed.</b> The local model picks from a list of real passages, which prevents misquoting.</li>
   <li><b>The default model became smaller.</b> The 30B version took roughly 2 to 5 minutes per stock on the test laptop. The 4B version, at about 1 to 3 minutes, was more practical to demonstrate.</li>
 </ul>
 
-<h2 id="s5"><span>5</span>Implementation</h2>
+<h2 id="s6"><span>6</span>Implementation overview</h2>
 <p>Nexus is written in Python and runs on one computer. It needs no paid service: the model runs locally through Ollama, and the data stores are files on disk. The code was developed with the help of an AI coding assistant, Claude Code, working from the four design documents.</p>
-<table class="nowrap"><thead><tr><th>Area</th><th>Technology</th></tr></thead><tbody>
-<tr><td>Workflow and saved state</td><td>LangGraph with SQLite checkpoints</td></tr><tr><td>Data and tool access</td><td>Model Context Protocol, with two local servers</td></tr>
-<tr><td>Reasoning models</td><td>Nemotron 3 Nano 4B (default) or 30B through Ollama. Claude is supported in code but has not been run live. A rule-based stand-in allows instant, repeatable tests.</td></tr>
-<tr><td>Search and memory</td><td>Qdrant, LanceDB and SQLite. The default text embedding is a simple word-based stand-in for the planned BGE model.</td></tr><tr><td>Validation</td><td>Pydantic schemas on every tool result and model answer</td></tr><tr><td>Web interface</td><td>Starlette and plain JavaScript, reachable only from the same computer</td></tr>
+<table><thead><tr><th>Area</th><th>Technology</th><th>How it supports the design</th></tr></thead><tbody>
+<tr><td>Workflow and saved state</td><td>LangGraph, with SQLite checkpoints</td><td>The fixed order of steps lives in a graph, not in a prompt. Saved state lets an approval wait through a restart.</td></tr>
+<tr><td>Data and tool access</td><td>Model Context Protocol (MCP), two local servers</td><td>Each step sees only the tools on its own list, and there is no tool that places orders.</td></tr>
+<tr><td>Reasoning models</td><td>Nemotron 3 Nano 4B (default) or 30B through the Ollama API; Claude through the Anthropic API; a rule-based stand-in</td><td>The local model needs no account or fees. Claude is supported in code but has not been run live. The stand-in gives instant, repeatable tests.</td></tr>
+<tr><td>Search and memory</td><td>Qdrant, LanceDB and SQLite</td><td>Filings and past verdicts can be searched by meaning, and chart patterns by shape. The default text embedding is a simple word-based stand-in for the planned BGE model (FastEmbed).</td></tr>
+<tr><td>Validation</td><td>Pydantic</td><td>Every tool result and model answer must fit a schema. The verdict schema has no field for a price or share count.</td></tr>
+<tr><td>Numbers</td><td>NumPy and PyArrow</td><td>Screening, backtests, chart fingerprints and position sizing are plain arithmetic.</td></tr>
+<tr><td>External APIs</td><td>Alpaca (prices and news), SEC EDGAR (filings), Telegram and Discord (alerts)</td><td>Connections for live mode. They have only been tested against simulated versions.</td></tr>
+<tr><td>Web interface</td><td>Starlette, Uvicorn and plain JavaScript</td><td>A simple local page for running analyses and making decisions, reachable only from the same computer.</td></tr>
+<tr><td>Testing</td><td>pytest</td><td>113 automated tests.</td></tr>
 </tbody></table>
 <h3>One trade, step by step</h3>
 <ol>
@@ -121,7 +141,7 @@
 <p>The web interface offers "Instant rules (no AI)", so a reviewer can see every screen without installing a model. The README covers the rest.</p>
 {{fig_results}}
 
-<h2 id="s6"><span>6</span>Evaluation</h2>
+<h2 id="s7"><span>7</span>Evaluation and results</h2>
 <h3>Method</h3>
 <p>The evaluation asks whether the system behaves as designed, not whether it makes money. It has three parts:</p>
 <ul>
@@ -160,8 +180,8 @@
 <p>The improved instructions did not raise the 4B model's score. On the same seven stocks it went from five correct to four, because HELX changed from downgrade to keep. One run of each is too few to prove a cause, but there is no evidence that the changes helped this model. The 30B run with the new instructions was stopped early because of its speed. It had finished two stocks: it vetoed CYGN correctly and still downgraded ARVN.</p>
 <div class="box"><p><b>How far these results can be trusted.</b> The scenarios are few and invented. The stand-in matches phrases written alongside them, so its score proves only that the machinery works. The agents' instructions were also improved after seeing mistakes on these same scenarios, so the model's score may be flattering. A fair test needs new, unseen cases.</p></div>
 
-<h2 id="s7"><span>7</span>Safety, reliability and human oversight</h2>
-<h3>Limits the AI cannot cross</h3>
+<h2 id="s8"><span>8</span>Safety and reliability considerations</h2>
+<h3>Guardrails: limits the AI cannot cross</h3>
 <table><thead><tr><th>Risk</th><th>Control</th></tr></thead><tbody>
 <tr><td>Invented evidence</td><td>Quotes must match the evidence word for word, or the trade is vetoed.</td></tr>
 <tr><td>Invented numbers</td><td>The answer format has no field for a price, stop or size. A number in the final explanation must appear in the evidence.</td></tr>
@@ -171,9 +191,23 @@
 <tr><td>Tampered memory</td><td>Only code writes to the record of past verdicts, and each entry is checked against a stored fingerprint.</td></tr>
 <tr><td>Crashes and outages</td><td>The run ends in a veto, never in an unchecked recommendation.</td></tr>
 </tbody></table>
+<h3>Fallback logic</h3>
+<ul>
+  <li><b>Fail closed.</b> A model error, timeout, malformed answer or failed audit ends that stock in a veto with the reason recorded. Seven fault tests confirm this (section 7).</li>
+  <li><b>Fail early.</b> Before a scan, Nexus checks that Ollama is running and the model is installed, so a stopped server gives one clear message instead of a row of vetoes.</li>
+  <li><b>Refuse rather than lose evidence.</b> If the evidence would not fit in the local model's memory, the call is refused instead of letting Ollama silently drop text.</li>
+  <li><b>Stop on a broken rule.</b> If a verdict ever tried to increase risk, the kill switch engages and the scan stops.</li>
+  <li><b>Work without a model.</b> The rule-based stand-in keeps the system usable, and testable, when no model is available.</li>
+</ul>
+<h3>Monitoring</h3>
+<ul>
+  <li><b>Open positions.</b> <code>nexus monitor</code> checks each position against its stop, a time limit, a trailing moving average, a profit-taking level, and new filings that could undermine the original reason for the trade. Each produces an alert, never an order.</li>
+  <li><b>The system itself.</b> <code>nexus metrics</code> reports the Safety Plan measures from the ledger: audit pass rate, contested and escalated verdicts, model failures and time per stock (section 7).</li>
+  <li><b>Individual trades.</b> <code>nexus trace</code> shows every step, quote and decision behind one trade.</li>
+</ul>
 <h3>Limits on the portfolio</h3>
 <p>Positions are capped at $20,000 with a stop no more than 5% away, and adding to a losing position is refused. These come from the original design. The other limits were chosen during implementation and should be reviewed before real use: total open risk of 6% of the account, 30% in one sector, and no new trades after a 10% fall from the account's peak.</p>
-<h3>The person in charge</h3>
+<h3>Human oversight</h3>
 <ul>
   <li><b>Nothing happens by default.</b> A trade needs approval, and the person then places the order with their own broker.</li>
   <li><b>Harder cases need more thought.</b> Conflicting evidence, low confidence, upcoming events and suspicious text all escalate a trade. Approving one requires a written reason, which discourages automatic clicking.</li>
@@ -183,7 +217,7 @@
 {{fig_decide}}
 {{fig_track}}
 
-<h2 id="s8"><span>8</span>Limitations and future work</h2>
+<h2 id="s9"><span>9</span>Limitations and next steps</h2>
 <h3>Current limitations</h3>
 <ul>
   <li><b>No evidence of profit.</b> Nothing in this report shows that the strategy works in real markets.</li>
@@ -193,7 +227,7 @@
   <li><b>It is slow on a laptop.</b> Minutes per stock is too slow for a busy market open.</li>
   <li><b>It is a single-user tool.</b> The web interface has no login and must stay on one computer.</li>
 </ul>
-<h3>Future improvements</h3>
+<h3>Next steps</h3>
 <ol>
   <li><b>Veto clear red flags in code.</b> Going-concern warnings, new share sales and events inside the holding period should not depend on a model's judgment. Simple rules could have addressed at least three of the four misses.</li>
   <li><b>Test on unseen cases.</b> Write new scenarios, or use historical ones, that played no part in tuning the instructions.</li>
@@ -203,7 +237,13 @@
   <li><b>Add an event calendar and semantic search</b> to complete live mode.</li>
 </ol>
 
-<h2 id="s9"><span>9</span>Source code</h2>
+<h2 id="s10"><span>10</span>Public GitHub repository</h2>
 <p>Public GitHub repository: {{link}}</p>
-<p>The project contains the source code, automated tests, README, sample inputs, evaluation reports, a demonstration transcript, screenshots and the four design documents. To review it, start with the README, then <code>src/nexus/graph.py</code> for the workflow and <code>src/nexus/safety/guards.py</code> for the citation audit.</p>
+<table><thead><tr><th>The template asks for</th><th>Where to find it</th></tr></thead><tbody>
+<tr><td>A README explaining the project, problem, architecture, setup and usage</td><td><code>README.md</code>, with sections for quick start, web interface, architecture, usage, configuration, and status and limitations</td></tr>
+<tr><td>The main code</td><td><code>src/nexus/</code>, with 113 automated tests in <code>tests/</code></td></tr>
+<tr><td>Sample inputs, outputs and evaluation artifacts</td><td><code>samples/inputs/</code>, <code>samples/outputs/</code> (evaluation reports for the rules and for Nemotron 4B, a demonstration transcript and a full decision trace) and <code>samples/screenshots/</code></td></tr>
+<tr><td>Instructions for running or reviewing</td><td>The README's "Quick start" and "Reviewing the project" sections. The design documents are in <code>docs/</code> and this report is in <code>report/</code>.</td></tr>
+</tbody></table>
+<p>To review the code, start with the README, then <code>src/nexus/graph.py</code> for the workflow and <code>src/nexus/safety/guards.py</code> for the citation audit.</p>
 </body></html>
