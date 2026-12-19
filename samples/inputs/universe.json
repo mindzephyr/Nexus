@@ -1,0 +1,90 @@
+[
+  {
+    "ticker": "ARVN",
+    "sector": "Technology",
+    "peers": [
+      "ORBX"
+    ],
+    "market_cap": 9200000000.0
+  },
+  {
+    "ticker": "BLDR",
+    "sector": "Industrials",
+    "peers": [],
+    "market_cap": 2400000000.0
+  },
+  {
+    "ticker": "CYGN",
+    "sector": "Healthcare",
+    "peers": [],
+    "market_cap": 3100000000.0
+  },
+  {
+    "ticker": "DRFT",
+    "sector": "Semiconductors",
+    "peers": [
+      "ORBX"
+    ],
+    "market_cap": 1800000000.0
+  },
+  {
+    "ticker": "EMBR",
+    "sector": "Biotech",
+    "peers": [],
+    "market_cap": 210000000.0
+  },
+  {
+    "ticker": "FLUX",
+    "sector": "Energy",
+    "peers": [],
+    "market_cap": 4400000000.0
+  },
+  {
+    "ticker": "GRVL",
+    "sector": "Materials",
+    "peers": [],
+    "market_cap": 2900000000.0
+  },
+  {
+    "ticker": "HELX",
+    "sector": "Biotech",
+    "peers": [],
+    "market_cap": 1200000000.0
+  },
+  {
+    "ticker": "INJX",
+    "sector": "Software",
+    "peers": [],
+    "market_cap": 3600000000.0
+  },
+  {
+    "ticker": "JOLT",
+    "sector": "Consumer",
+    "peers": [],
+    "market_cap": 2200000000.0
+  },
+  {
+    "ticker": "KITE",
+    "sector": "Software",
+    "peers": [],
+    "market_cap": 5000000000.0
+  },
+  {
+    "ticker": "LUMP",
+    "sector": "Retail",
+    "peers": [],
+    "market_cap": 1500000000.0
+  },
+  {
+    "ticker": "MOLD",
+    "sector": "Technology",
+    "peers": [],
+    "market_cap": 1100000000.0
+  },
+  {
+    "ticker": "NOVQ",
+    "sector": "Utilities",
+    "peers": [],
+    "market_cap": 1900000000.0
+  }
+]

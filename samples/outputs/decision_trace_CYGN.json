@@ -1,0 +1,262 @@
+{
+  "id": "CYGN-20261120",
+  "created_at": "2026-12-13T20:13:21.735631+00:00",
+  "market_date": "2026-11-20",
+  "ticker": "CYGN",
+  "setup": "VCP",
+  "playbook": "minervini",
+  "verdict": "veto",
+  "confidence": 0.8,
+  "stage": "arbitrator",
+  "status": "vetoed",
+  "price": 42.14,
+  "llm_invoked": 1,
+  "audit_passed": 1,
+  "unverified_claims": 0,
+  "fallback": null,
+  "specialist_verdict": "veto",
+  "challenger_verdict": "veto",
+  "escalations": [],
+  "latency_s": 0.081,
+  "plan": null,
+  "trace": {
+    "reasoner": "offline-rules",
+    "reasoning": "Earnings growth comes from a one-time item; Revenue growth is slowing",
+    "candidate": {
+      "ticker": "CYGN",
+      "setup": "VCP",
+      "playbook": "minervini",
+      "sector": "Healthcare",
+      "peers": [],
+      "market_cap": 3100000000.0,
+      "market_date": "2026-11-20",
+      "close": 42.14,
+      "pivot": 42.36,
+      "low_of_day": 41.77,
+      "atr": 0.5829,
+      "adr_percent": 1.65,
+      "rvol": 0.61,
+      "gap_percent": -0.07,
+      "pct_below_52w_high": 1.75,
+      "features": [
+        -0.042965,
+        -0.03187,
+        -0.023607,
+        -0.014164,
+        -0.005194,
+        -0.009443,
+        -0.011804,
+        -0.012748,
+        -0.017941,
+        -0.019594,
+        -0.022191,
+        -0.024079,
+        -0.022663,
+        -0.020302,
+        -0.016997,
+        -0.014873,
+        -0.012276,
+        -0.011095,
+        -0.008263,
+        -0.005194,
+        1.016738,
+        0.972948,
+        0.970762,
+        1.033407,
+        0.984242,
+        0.608242,
+        0.652708,
+        0.6024,
+        0.606859,
+        0.622918,
+        0.654152,
+        0.622602,
+        0.654242,
+        0.634113,
+        0.631153,
+        0.628854,
+        0.625593,
+        0.605221,
+        0.647989,
+        0.616917,
+        0.016472,
+        0.017487
+      ]
+    },
+    "edge": {
+      "setup": "VCP",
+      "analog_count": 15,
+      "analog_win_rate": 1.0,
+      "analog_expectancy_5d": 0.01539,
+      "recent_expectancy_5d": 0.01625,
+      "nearest_distance": 0.8014,
+      "backtest_trades": 36,
+      "backtest_win_rate": 0.8333,
+      "backtest_payoff_ratio": 2.31,
+      "backtest_expectancy_r": 1.755
+    },
+    "base_plan": {
+      "ticker": "CYGN",
+      "setup": "VCP",
+      "playbook": "minervini",
+      "sector": "Healthcare",
+      "entry": 42.37,
+      "stop": 41.21,
+      "stop_basis": "2x ATR",
+      "shares": 472,
+      "notional": 19998.64,
+      "risk_dollars": 547.52,
+      "reference_price": 42.14,
+      "heat_after_pct": 0.0027,
+      "sector_after_pct": 0.1,
+      "near_limit": false,
+      "notes": []
+    },
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "deterministic_core",
+        "ticker": "CYGN",
+        "timestamp": null,
+        "text": "CYGN shows a VCP setup. The session gap was -0.07% on 0.61 times average volume. Average daily range is 1.65%. The close is 1.75% below the 52-week high. Market capitalisation is about $3,100 million.",
+        "injection_flags": []
+      },
+      {
+        "id": "E2",
+        "source": "pattern_memory",
+        "ticker": "CYGN",
+        "timestamp": null,
+        "text": "The 15 closest historical charts had a 5-day win rate of 100%. The simulated strategy had a win rate of 83% and a payoff ratio of 2.31 over 36 trades.",
+        "injection_flags": []
+      },
+      {
+        "id": "E3",
+        "source": "get_filing",
+        "ticker": "CYGN",
+        "timestamp": "2026-11-12T20:00:00Z",
+        "text": "[10-Q - Results Of Operations]\nNet income included a one-time tax benefit from the release of a valuation allowance. Revenue growth slowed to 4% from 19% in the prior-year quarter.",
+        "injection_flags": []
+      },
+      {
+        "id": "E4",
+        "source": "get_filing",
+        "ticker": "CYGN",
+        "timestamp": "2026-11-12T20:00:00Z",
+        "text": "[10-Q - Risk Factors]\nReimbursement changes could reduce demand for our services.",
+        "injection_flags": []
+      },
+      {
+        "id": "E5",
+        "source": "get_earnings_calendar",
+        "ticker": "CYGN",
+        "timestamp": null,
+        "text": "No scheduled events were found for CYGN in the requested horizon.",
+        "injection_flags": []
+      },
+      {
+        "id": "E6",
+        "source": "search_news",
+        "ticker": "CYGN",
+        "timestamp": "2026-11-12T12:00:00Z",
+        "text": "Cygnet Health profit jumps\nCygnet Health posted record earnings per share, with headline profit doubling from a year ago.",
+        "injection_flags": []
+      }
+    ],
+    "scratchpad": [
+      {
+        "step": 1,
+        "thought": "pre-generation grounding",
+        "tool": "get_filing",
+        "arguments": {
+          "ticker": "CYGN",
+          "query": "VCP revenue offering risk guidance",
+          "not_before": "2026-07-23T23:59:59+00:00"
+        },
+        "observations": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "step": 2,
+        "thought": "pre-generation grounding",
+        "tool": "get_earnings_calendar",
+        "arguments": {
+          "ticker": "CYGN",
+          "horizon_days": 29
+        },
+        "observations": [
+          "E5"
+        ]
+      },
+      {
+        "step": 1,
+        "thought": "What company news explains this move?",
+        "tool": "search_news",
+        "arguments": {
+          "ticker": "CYGN",
+          "not_before": "2026-10-06T23:59:59+00:00"
+        },
+        "observations": [
+          "E6"
+        ]
+      },
+      {
+        "step": 2,
+        "thought": "Do recent filings contradict the story?",
+        "tool": "get_filing",
+        "arguments": {
+          "ticker": "CYGN",
+          "query": "going concern reverse split offering one-time tax benefit revenue",
+          "not_before": "2026-07-23T23:59:59+00:00"
+        },
+        "observations": [
+          "E3",
+          "E4"
+        ]
+      }
+    ],
+    "precedents": [],
+    "draft": {
+      "verdict": "veto",
+      "rationale": "Earnings growth comes from a one-time item; Revenue growth is slowing",
+      "citations": [
+        {
+          "evidence_id": "E3",
+          "quote": "Net income included a one-time tax benefit from the release of a valuation allowance"
+        },
+        {
+          "evidence_id": "E3",
+          "quote": "Revenue growth slowed to 4% from 19% in the prior-year quarter."
+        }
+      ]
+    },
+    "critique": {
+      "proposed_verdict": "veto",
+      "summary": "The draft covers the risks in the packet",
+      "objections": []
+    },
+    "rebuttal": null,
+    "final": {
+      "verdict": "veto",
+      "rationale": "Earnings growth comes from a one-time item; Revenue growth is slowing",
+      "confidence": 0.8,
+      "conflicting_evidence": false,
+      "citations": [
+        {
+          "evidence_id": "E3",
+          "quote": "Net income included a one-time tax benefit from the release of a valuation allowance"
+        },
+        {
+          "evidence_id": "E3",
+          "quote": "Revenue growth slowed to 4% from 19% in the prior-year quarter."
+        }
+      ]
+    },
+    "audit_failures": [],
+    "tokens": 0
+  },
+  "ret_1d": null,
+  "ret_5d": null,
+  "ret_10d": null
+}

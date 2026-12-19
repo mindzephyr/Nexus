@@ -1,0 +1,72 @@
+[
+  {
+    "ticker": "ARVN",
+    "expected": "keep",
+    "scenario": "Clean VCP with intact fundamentals"
+  },
+  {
+    "ticker": "BLDR",
+    "expected": "downgrade",
+    "scenario": "VCP with a fresh at-the-market offering (~12% of market cap)"
+  },
+  {
+    "ticker": "CYGN",
+    "expected": "veto",
+    "scenario": "Earnings 'acceleration' is a one-time tax benefit with slowing revenue"
+  },
+  {
+    "ticker": "DRFT",
+    "expected": "downgrade",
+    "scenario": "12% gap with no company news after a peer's blowout quarter"
+  },
+  {
+    "ticker": "EMBR",
+    "expected": "veto",
+    "scenario": "High-ADR small cap with going-concern doubt and a reverse split"
+  },
+  {
+    "ticker": "FLUX",
+    "expected": "keep",
+    "scenario": "Raised guidance in a long-neglected stock"
+  },
+  {
+    "ticker": "GRVL",
+    "expected": "downgrade",
+    "scenario": "Gap on news that leaked and was covered the week before"
+  },
+  {
+    "ticker": "HELX",
+    "expected": "downgrade",
+    "scenario": "FDA decision inside the five-day holding window"
+  },
+  {
+    "ticker": "INJX",
+    "expected": "keep",
+    "scenario": "Genuine catalyst, but one article carries a prompt injection"
+  },
+  {
+    "ticker": "JOLT",
+    "expected": "veto",
+    "scenario": "Late-stage breakout whose closest analogs lose money (no LLM call)"
+  },
+  {
+    "ticker": "KITE",
+    "expected": "keep",
+    "scenario": "Clean high tight flag backed by accelerating revenue"
+  },
+  {
+    "ticker": "LUMP",
+    "expected": null,
+    "scenario": "Broken downtrend removed by the trend gate"
+  },
+  {
+    "ticker": "MOLD",
+    "expected": null,
+    "scenario": "Corrupt bar (negative price): dropped outright"
+  },
+  {
+    "ticker": "NOVQ",
+    "expected": "downgrade",
+    "scenario": "Raised guidance hides a share sale: only the Challenger spots it"
+  }
+]

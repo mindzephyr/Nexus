@@ -1,0 +1,26 @@
+[
+  {
+    "ticker": "ARVN",
+    "kind": "earnings",
+    "date": "2027-01-29",
+    "description": "Next quarterly earnings report"
+  },
+  {
+    "ticker": "FLUX",
+    "kind": "earnings",
+    "date": "2027-01-19",
+    "description": "Next quarterly earnings report"
+  },
+  {
+    "ticker": "HELX",
+    "kind": "fda",
+    "date": "2026-11-24",
+    "description": "FDA decision date for the lead pipeline candidate"
+  },
+  {
+    "ticker": "KITE",
+    "kind": "earnings",
+    "date": "2027-01-24",
+    "description": "Next quarterly earnings report"
+  }
+]

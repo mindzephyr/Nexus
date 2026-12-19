@@ -1,0 +1,22 @@
+@page { size: Letter; margin: 21mm 20mm 20mm; @bottom-left { content: "Project Nexus: final report"; font: 8.5pt "Segoe UI", sans-serif; color: #5a6875; } @bottom-right { content: counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #5a6875; } }
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10.3pt/1.5 "Segoe UI", system-ui, sans-serif; color: #17222e; }
+.cover { height: 279.4mm; background: #122033; color: #fff; padding: 62mm 24mm 22mm; display: flex; flex-direction: column; break-after: page; }
+.cover svg { width: 19mm; fill: none; stroke: #6aabf1; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 9mm; }
+.cover h1 { font-size: 37pt; line-height: 1.1; margin: 0 0 5mm; font-weight: 600; } .cover .sub { font-size: 15.5pt; line-height: 1.4; color: #c6d5e5; max-width: 138mm; margin: 0; } .cover .by { font-size: 13pt; margin: 14mm 0 0; }
+.cover .foot { margin-top: auto; color: #c6d5e5; font-size: 10.5pt; } .cover a { color: #9dc8f7; }
+h2 { font-size: 18pt; line-height: 1.2; font-weight: 600; color: #122033; margin: 11mm 0 3.5mm; break-after: avoid; } h2 span { color: #1b64be; margin-right: 2.5mm; }
+h3 { font-size: 12pt; font-weight: 600; margin: 6mm 0 1.8mm; break-after: avoid; }
+p { margin: 0 0 3mm; orphans: 3; widows: 3; } ul, ol { margin: 0 0 3.5mm; padding-left: 5.5mm; } li { margin-bottom: 1.3mm; } a { color: #1b64be; }
+table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 5mm; font-size: 9.2pt; line-height: 1.4; } thead { display: table-header-group; } th { text-align: left; background: #e9eff6; font-weight: 600; } th, td { padding: 1.7mm 2.4mm; border-bottom: .25mm solid #d3dce5; vertical-align: top; } tr { break-inside: avoid; } .compact { font-size: 8.7pt; } .compact th, .compact td { padding: 1.25mm 2mm; } .nowrap td:first-child { white-space: nowrap; }
+.v { border-radius: 9pt; padding: .3mm 2.2mm; font-weight: 600; white-space: nowrap; } .keep { background: #dff3e2; color: #086416; } .downgrade { background: #ffefc9; color: #664400; } .veto { background: #fde3e3; color: #941d1f; } .none { background: #e6ebf0; color: #46545f; } .miss { color: #941d1f; }
+.box { background: #edf4fc; border-radius: 2.5mm; padding: 4mm 5mm; margin: 4mm 0 5mm; break-inside: avoid; } .box p:last-child { margin: 0; } .principle { font-size: 13.5pt; font-weight: 600; line-height: 1.4; color: #122033; }
+figure { margin: 4mm 0 6mm; break-inside: avoid; } figure img { width: 100%; display: block; border: .3mm solid #c9d4df; border-radius: 2mm; } figcaption { font-size: 8.9pt; color: #4a5864; margin-top: 1.8mm; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border: .3mm solid #d3dce5; border-radius: 2.5mm; margin: 3mm 0 5mm; break-inside: avoid; } .stats div { padding: 3mm 4mm; border-left: .3mm solid #d3dce5; } .stats div:first-child { border: 0; } .stats b { display: block; font-size: 17pt; font-weight: 600; line-height: 1.25; } .stats span { font-size: 8.9pt; color: #4a5864; line-height: 1.35; display: block; }
+.todo { background: #fff0a8; color: #4d3500; padding: .5mm 2mm; font-weight: 600; }
+code { font: 9pt Consolas, monospace; background: #eef2f6; padding: .2mm 1.2mm; border-radius: 1mm; } pre { background: #eef2f6; border-radius: 2mm; padding: 3mm 4mm; font: 9pt/1.5 Consolas, monospace; break-inside: avoid; margin: 2mm 0 4mm; }
+.toc { columns: 2; list-style: none; padding: 0; } .toc li { margin-bottom: 1.5mm; } .toc a { color: #17222e; text-decoration: none; }
+.arch { width: 76%; margin: 0 auto; height: auto; display: block; } .arch text { font: 11.5px "Segoe UI", sans-serif; fill: #17222e; } .arch .t { font-weight: 600; font-size: 12.5px; } .arch .s { fill: #465460; font-size: 10.6px; } .arch .g { font-weight: 600; font-size: 11.5px; }
+figure:has(.arch) { margin-top: 2mm; }
+.compact th, .compact td { padding-top: 1mm; padding-bottom: 1mm; }

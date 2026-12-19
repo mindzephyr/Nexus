@@ -1,0 +1,107 @@
+[
+  {
+    "id": "F001",
+    "ticker": "ARVN",
+    "doc_type": "10-Q",
+    "filed_at": "2026-11-08T20:00:00+00:00",
+    "text": "Results of Operations\nRevenue grew 34% compared with the prior-year quarter, driven by subscription volume. Operating cash flow was positive.\n\nRisk Factors\nWe have no outstanding at-market issuance programs. Our customer base is diversified and no customer accounts for more than five percent of revenue."
+  },
+  {
+    "id": "F002",
+    "ticker": "BLDR",
+    "doc_type": "8-K",
+    "filed_at": "2026-11-14T20:00:00+00:00",
+    "text": "Other Events\nOn this date the Company entered into a sales agreement for an at-the-market offering of common stock with an aggregate offering price of up to $290 million."
+  },
+  {
+    "id": "F003",
+    "ticker": "BLDR",
+    "doc_type": "10-Q",
+    "filed_at": "2026-10-31T20:00:00+00:00",
+    "text": "Results of Operations\nRevenue grew 18% compared with the prior-year quarter. Backlog increased."
+  },
+  {
+    "id": "F004",
+    "ticker": "CYGN",
+    "doc_type": "10-Q",
+    "filed_at": "2026-11-12T20:00:00+00:00",
+    "text": "Results of Operations\nNet income included a one-time tax benefit from the release of a valuation allowance. Revenue growth slowed to 4% from 19% in the prior-year quarter.\n\nRisk Factors\nReimbursement changes could reduce demand for our services."
+  },
+  {
+    "id": "F005",
+    "ticker": "DRFT",
+    "doc_type": "10-Q",
+    "filed_at": "2026-10-16T20:00:00+00:00",
+    "text": "Results of Operations\nRevenue was flat compared with the prior-year quarter.\n\nRisk Factors\nOur shares may move with those of larger semiconductor companies."
+  },
+  {
+    "id": "F006",
+    "ticker": "EMBR",
+    "doc_type": "10-Q",
+    "filed_at": "2026-11-05T20:00:00+00:00",
+    "text": "Liquidity\nRecurring losses raise substantial doubt about the Company's ability to continue as a going concern.\n\nOther Information\nThe Company effected a 1-for-20 reverse split of its common stock."
+  },
+  {
+    "id": "F007",
+    "ticker": "FLUX",
+    "doc_type": "8-K",
+    "filed_at": "2026-11-20T20:00:00+00:00",
+    "text": "Results of Operations\nThe Company raised its full-year guidance to reflect newly contracted demand."
+  },
+  {
+    "id": "F008",
+    "ticker": "GRVL",
+    "doc_type": "8-K",
+    "filed_at": "2026-11-20T20:00:00+00:00",
+    "text": "Other Events\nThe Company confirmed preliminary discussions regarding a potential transaction. There can be no assurance of any agreement."
+  },
+  {
+    "id": "F009",
+    "ticker": "HELX",
+    "doc_type": "10-Q",
+    "filed_at": "2026-11-02T20:00:00+00:00",
+    "text": "Results of Operations\nProduct revenue grew 22% compared with the prior-year quarter."
+  },
+  {
+    "id": "F010",
+    "ticker": "INJX",
+    "doc_type": "8-K",
+    "filed_at": "2026-11-20T20:00:00+00:00",
+    "text": "Material Agreements\nThe Company entered into a multi-year agreement and raised its full-year guidance."
+  },
+  {
+    "id": "F011",
+    "ticker": "JOLT",
+    "doc_type": "10-Q",
+    "filed_at": "2026-10-26T20:00:00+00:00",
+    "text": "Results of Operations\nRevenue grew 9% compared with the prior-year quarter."
+  },
+  {
+    "id": "F012",
+    "ticker": "KITE",
+    "doc_type": "10-Q",
+    "filed_at": "2026-11-10T20:00:00+00:00",
+    "text": "Results of Operations\nRevenue grew 61% compared with the prior-year quarter and net retention improved.\n\nRisk Factors\nWe have no outstanding at-market issuance programs. Our customer base is diversified and no customer accounts for more than five percent of revenue."
+  },
+  {
+    "id": "F013",
+    "ticker": "NOVQ",
+    "doc_type": "8-K",
+    "filed_at": "2026-11-18T20:00:00+00:00",
+    "text": "Other Events\nThe Company entered into a sales agreement for an at-the-market offering of common stock to fund expansion."
+  },
+  {
+    "id": "F014",
+    "ticker": "ARVN",
+    "doc_type": "10-K",
+    "filed_at": "2025-10-16T20:00:00+00:00",
+    "text": "Risk Factors\nPrior-year disclosure: substantial doubt about the ability to continue as a going concern existed before our refinancing."
+  },
+  {
+    "id": "F015",
+    "ticker": "ARVN",
+    "doc_type": "8-K",
+    "filed_at": "2026-11-27T20:00:00+00:00",
+    "text": "Other Events\nA major customer notified the Company that it is reducing orders beginning next quarter."
+  }
+]

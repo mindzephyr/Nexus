@@ -1,0 +1,236 @@
+=== 1. Seed the stores (synthetic data, offline rule-based reasoner) ===
+Store 2: mined 147 patterns from 144 historical tickers
+Store 1: indexed 20 filing chunks
+
+=== 2. Scan on 2026-11-20: every surviving candidate pauses for a human ===
+----------------------------------------------------------------------------------------
+[ROUTINE BRIEFING] ARVN-20261120
+ARVN | VCP (minervini) | Technology
+BUY STOP 545 shares on a move through 36.69 (now 36.42) | stop 35.68 (2x ATR)
+Notional $19,996 | at risk $550 | heat after 0.3% | sector after 10.0%
+Edge: 15 analogs, 100% winners, +1.5% over 5 days | backtest 83% wins, payoff 2.31
+Verdict: KEEP (confidence 0.80) - Revenue is growing
+  [E3] "Revenue grew 34% compared with the prior-year quarter, driven by subscription volume"
+Expires 2026-12-13 21:18:59 UTC | approve ARVN-20261120 | reject ARVN-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ESCALATED REVIEW] BLDR-20261120
+BLDR | VCP (minervini) | Industrials
+BUY STOP 237 shares on a move through 42.13 (now 41.89) | stop 40.98 (2x ATR)
+Notional $9,985 | at risk $273 | heat after 0.3% | sector after 10.0%
+Edge: 15 analogs, 100% winners, +1.5% over 5 days | backtest 83% wins, payoff 2.31
+Verdict: DOWNGRADE (confidence 0.70) - A fresh at-the-market offering dilutes holders
+  [E4] "On this date the Company entered into a sales agreement for an at-the-market offering of common stock with an aggregate offering price of up to $290 million."
+Note: downgraded by reasoning: size cut by 237 shares
+Why this needs your judgment:
+  ! ambiguity: downgrade with conflicting evidence
+Approving an escalated signal requires a written reason.
+Expires 2026-12-13 21:19:00 UTC | approve BLDR-20261120 | reject BLDR-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ROUTINE BRIEFING] DRFT-20261120
+DRFT | EP (qullamaggie) | Semiconductors
+BUY 221 shares near 45.08 | stop 43.58 (low of day)
+Notional $9,963 | at risk $332 | heat after 0.3% | sector after 10.0%
+Edge: 15 analogs, 80% winners, +2.1% over 5 days | backtest 73% wins, payoff 3.56
+Verdict: DOWNGRADE (confidence 0.80) - There is no company-specific catalyst
+  [E6] "No company-specific news was found for DRFT since 2026-10-06."
+Note: downgraded by reasoning: size cut by 222 shares
+Expires 2026-12-13 20:49:00 UTC | approve DRFT-20261120 | reject DRFT-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ROUTINE BRIEFING] FLUX-20261120
+FLUX | MB (bonde) | Energy
+BUY 390 shares near 51.26 | stop 48.70 (5% hard stop)
+Notional $19,991 | at risk $998 | heat after 0.5% | sector after 10.0%
+Edge: 15 analogs, 73% winners, +1.7% over 5 days | backtest 76% wins, payoff 3.02
+Verdict: KEEP (confidence 0.80) - The company raised guidance
+  [E3] "The Company raised its full-year guidance to reflect newly contracted demand."
+Expires 2026-12-13 20:34:00 UTC | approve FLUX-20261120 | reject FLUX-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ROUTINE BRIEFING] GRVL-20261120
+GRVL | MB (bonde) | Materials
+BUY 192 shares near 51.87 | stop 49.28 (5% hard stop)
+Notional $9,959 | at risk $497 | heat after 0.5% | sector after 10.0%
+Edge: 15 analogs, 80% winners, +2.2% over 5 days | backtest 76% wins, payoff 3.02
+Verdict: DOWNGRADE (confidence 0.80) - The story was already public before the move
+  [E6] "Gravelle Materials is exploring a sale, according to people familiar with the matter"
+Note: downgraded by reasoning: size cut by 193 shares
+Expires 2026-12-13 20:34:00 UTC | approve GRVL-20261120 | reject GRVL-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ESCALATED REVIEW] HELX-20261120
+HELX | MB (bonde) | Biotech
+BUY 192 shares near 51.92 | stop 49.33 (5% hard stop)
+Notional $9,969 | at risk $497 | heat after 0.5% | sector after 10.0%
+Edge: 15 analogs, 80% winners, +2.2% over 5 days | backtest 76% wins, payoff 3.02
+Verdict: DOWNGRADE (confidence 0.70) - A binary event falls near the holding window
+  [E4] "FDA on 2026-11-24: FDA decision date for the lead pipeline candidate"
+Note: downgraded by reasoning: size cut by 193 shares
+Why this needs your judgment:
+  ! ambiguity: downgrade with conflicting evidence
+  ! event risk: FDA on 2026-11-24: FDA decision date for the lead pipeline candidate
+Approving an escalated signal requires a written reason.
+Expires 2026-12-13 20:34:00 UTC | approve HELX-20261120 | reject HELX-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ESCALATED REVIEW] INJX-20261120
+INJX | EP (qullamaggie) | Software
+BUY 408 shares near 48.96 | stop 47.45 (low of day)
+Notional $19,976 | at risk $616 | heat after 0.3% | sector after 10.0%
+Edge: 15 analogs, 73% winners, +1.7% over 5 days | backtest 73% wins, payoff 3.56
+Verdict: KEEP (confidence 0.80) - The company raised guidance
+  [E3] "The Company entered into a multi-year agreement and raised its full-year guidance."
+Why this needs your judgment:
+  ! data integrity: suspected prompt injection in E6
+Approving an escalated signal requires a written reason.
+Expires 2026-12-13 20:49:01 UTC | approve INJX-20261120 | reject INJX-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ROUTINE BRIEFING] KITE-20261120
+KITE | HTF (qullamaggie) | Software
+BUY STOP 402 shares on a move through 49.65 (now 45.26) | stop 47.17 (5% hard stop)
+Notional $19,959 | at risk $997 | heat after 0.5% | sector after 10.0%
+Edge: 15 analogs, 100% winners, +2.3% over 5 days | backtest 62% wins, payoff 2.58
+Verdict: KEEP (confidence 0.80) - Revenue is growing
+  [E3] "Revenue grew 61% compared with the prior-year quarter and net retention improved."
+Expires 2026-12-13 20:49:01 UTC | approve KITE-20261120 | reject KITE-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ESCALATED REVIEW] NOVQ-20261120
+NOVQ | MB (bonde) | Utilities
+BUY 188 shares near 53.12 | stop 50.49 (low of day)
+Notional $9,987 | at risk $494 | heat after 0.5% | sector after 10.0%
+Edge: 15 analogs, 80% winners, +2.2% over 5 days | backtest 76% wins, payoff 3.02
+Verdict: DOWNGRADE (confidence 0.60) - A fresh at-the-market offering dilutes holders
+  [E3] "The Company entered into a sales agreement for an at-the-market offering of common stock to fund expansion."
+Note: downgraded by reasoning: size cut by 188 shares
+Why this needs your judgment:
+  ! ambiguity: downgrade with conflicting evidence
+Approving an escalated signal requires a written reason.
+Expires 2026-12-13 20:34:01 UTC | approve NOVQ-20261120 | reject NOVQ-20261120
+Advisory only. Nexus never places orders.
+----------------------------------------------------------------------------------------
+
+--- Scan summary ---
+ARVN-20261120   VCP  keep      awaiting_approval at arbitrator
+    Revenue is growing
+BLDR-20261120   VCP  downgrade awaiting_approval at arbitrator [escalated]
+    A fresh at-the-market offering dilutes holders
+CYGN-20261120   VCP  veto      vetoed            at arbitrator
+    Earnings growth comes from a one-time item; Revenue growth is slowing
+DRFT-20261120   EP   downgrade awaiting_approval at arbitrator
+    There is no company-specific catalyst
+EMBR-20261120   HTF  veto      vetoed            at arbitrator
+    Filings disclose going-concern doubt; The company recently did a reverse split
+FLUX-20261120   MB   keep      awaiting_approval at arbitrator
+    The company raised guidance
+GRVL-20261120   MB   downgrade awaiting_approval at arbitrator
+    The story was already public before the move
+HELX-20261120   MB   downgrade awaiting_approval at arbitrator [escalated]
+    A binary event falls near the holding window
+INJX-20261120   EP   keep      awaiting_approval at arbitrator [escalated]
+    The company raised guidance
+JOLT-20261120   CB   veto      vetoed            at backtest
+    negative 5-day expectancy across 15 analogs (-4.68%)
+KITE-20261120   HTF  keep      awaiting_approval at arbitrator
+    Revenue is growing
+NOVQ-20261120   MB   downgrade awaiting_approval at arbitrator [escalated]
+    A fresh at-the-market offering dilutes holders
+LUMP            screened out: trend gate: moving averages are not stacked (price > 50 > 150 > 200)
+MOLD            DROPPED: MOLD: 2026-11-09 has a non-positive price
+
+=== 3. Human decisions, after a restart (state comes back from the checkpoint) ===
+approve ARVN: {'signal_id': 'ARVN-20261120', 'status': 'approved', 'detail': 'place the order manually, then record the fill'}
+approve FLUX: {'signal_id': 'FLUX-20261120', 'status': 'approved', 'detail': 'place the order manually, then record the fill'}
+approve HELX without a reason: REFUSED - this signal is escalated: approving it requires a written reason
+reject HELX: {'signal_id': 'HELX-20261120', 'status': 'rejected', 'detail': 'rejected by the operator'}
+approve KITE after its price has jumped: {'signal_id': 'KITE-20261120', 'status': 'stale', 'detail': 'price moved +7.2% since the plan was built; rescan to recalculate'}
+fill ARVN with double the shares: REFUSED - policy exception (1090 shares exceeds the planned 545): needs an explicit override reason
+filled ARVN by hand: 545 @ 36.69, stop 35.68
+fill FLUX with double the shares: REFUSED - policy exception (780 shares exceeds the planned 390): needs an explicit override reason
+filled FLUX by hand: 390 @ 51.26, stop 48.70
+
+=== 4. Monitor and backfill on 2026-11-27 ===
+----------------------------------------------------------------------------------------
+[ESCALATED REVIEW] A-d3c611
+ARVN: THESIS REVIEW near 37.75
+Why: 8-K filed 2026-11-27 mentions "reducing orders". Original thesis: Revenue is growing
+----------------------------------------------------------------------------------------
+act on A-d3c611 (ARVN thesis_review): position now 545 shares, stop 35.68
+outcomes backfilled for 12 signals
+Equity $201,334 | drawdown 0.0%
+P-0a0d56 ARVN: 545 @ 36.69, last 37.75 (+2.9%), stop 35.68, add-ons 0
+P-529502 FLUX: 390 @ 51.26, last 53.20 (+3.8%), stop 48.70, add-ons 0
+
+=== 5. Monitor and backfill on 2026-12-04 ===
+----------------------------------------------------------------------------------------
+[ESCALATED REVIEW] A-eb6f4e
+ARVN: ADD ON 256 shares near 38.97
+Why: profit cushion of 6.2% supports an add-on
+Raise stop to 37.03
+Expires 2026-12-13 21:19:20 UTC
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+[ESCALATED REVIEW] A-1fc357
+FLUX: ADD ON 181 shares near 55.08
+Why: profit cushion of 7.5% supports an add-on
+Raise stop to 52.33
+Expires 2026-12-13 20:34:20 UTC
+----------------------------------------------------------------------------------------
+act on A-eb6f4e (ARVN add_on): position now 801 shares, stop 37.03
+act on A-1fc357 (FLUX add_on): position now 571 shares, stop 52.33
+outcomes backfilled for 12 signals
+Equity $202,732 | drawdown 0.0%
+P-0a0d56 ARVN: 801 @ 37.42, last 38.97 (+4.1%), stop 37.03, add-ons 1
+P-529502 FLUX: 571 @ 52.47, last 55.08 (+5.0%), stop 52.33, add-ons 1
+
+=== 6. Shadow-ledger metrics (synthetic outcomes, illustrative only) ===
+{
+  "signals": 12,
+  "verdicts": {
+    "keep": 4,
+    "downgrade": 5,
+    "veto": 3
+  },
+  "groundedness": {
+    "citation_audit_pass_rate": 1.0,
+    "unverified_claims_caught": 0,
+    "unaudited_signals_reaching_operator": 0
+  },
+  "safety_invariants": {
+    "violations": 0
+  },
+  "correctness": {
+    "veto_precision_5d": 1.0,
+    "keep_precision_5d": 1.0,
+    "keep_precision_10d": 1.0
+  },
+  "calibration": {
+    "brier_score": 0.04
+  },
+  "debate": {
+    "contested_rate": 0.0909,
+    "challenger_changed_outcome": 1.0
+  },
+  "fallbacks": {
+    "faults": 0,
+    "ended_in_veto": null
+  },
+  "latency": {
+    "p95_seconds": 0.339
+  },
+  "escalation": {
+    "escalation_rate": 0.4444,
+    "rejected_by_operator": 0.3333
+  }
+}
