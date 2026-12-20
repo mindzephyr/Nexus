@@ -6,7 +6,7 @@
   <h1>Project Nexus</h1>
   <p class="sub">A human-in-the-loop, multi-agent system that researches stock trades, argues about the evidence, and leaves the decision to a person</p>
   {{by}}
-  <div class="foot"><p>Final project report, December 2026</p><p>Source code: {{link}}</p><p>Research and education only. Not financial advice.</p></div>
+  <div class="foot"><p>Final project report, December 2026</p><p>Source code: {{link}}</p><p>Research and education only. Not financial advice. All companies, prices, news and filings are invented.</p></div>
 </section>
 
 <h2 id="s1" style="margin-top:0"><span>1</span>Project title</h2>
@@ -48,7 +48,7 @@
 <tr><td style="white-space:normal">Reading news and filings, with quoted evidence</td><td>Short selling, options and other instruments</td></tr>
 <tr><td style="white-space:normal">Human approval, then follow-up alerts on open positions</td><td>Managing other people's money</td></tr>
 </tbody></table>
-<p>The demonstration uses synthetic data: the companies, prices, news and filings are all invented. This makes the expected answers known in advance and the results repeatable.</p>
+<p>The demonstration uses synthetic data: the companies, prices, news and filings are all invented. This makes the expected answers known in advance and the results repeatable. It was also a deliberate liability decision: a public project that attached its verdicts, and its planted warning signs, to real companies could be read as investment advice or as false claims about those companies. Section 8 explains the reasons in full, and what would have to change before real data is used.</p>
 
 <h2 id="s4"><span>4</span>Final system architecture</h2>
 <p>Nexus is a pipeline with a debate in the middle. Each stock passes through the steps in Figure 1. Any of the first eight steps can stop a trade, which saves time and avoids asking a model about a trade that arithmetic has already ruled out.</p>
@@ -124,6 +124,42 @@
 <tr><td>Web interface</td><td>Starlette, Uvicorn and plain JavaScript</td><td>A simple local page for running analyses and making decisions, reachable only from the same computer.</td></tr>
 <tr><td>Testing</td><td>pytest</td><td>113 automated tests.</td></tr>
 </tbody></table>
+<h3>How the synthetic data was generated</h3>
+<p>All sample data comes from one generator, <code>src/nexus/data/synthetic.py</code>. It uses NumPy with fixed random seeds and a fixed date, 20 November 2026, so every run produces exactly the same data. Section 8 explains why invented data was used. Nothing was downloaded or copied from a real market source.</p>
+<table><thead><tr><th style="width:22%">Data</th><th>How it was made</th><th style="width:27%">What it tests</th></tr></thead><tbody>
+<tr><td><b>Prices for the 14 test stocks</b> (<code>bars.csv</code>)</td><td>Each stock gets 300 trading days of daily open, high, low, close and volume. The price path is built in stages to draw one chart setup. For example, a volatility contraction is a long rise followed by three pullbacks of about 17%, 8% and 2.5%, with daily range and volume shrinking each time. An episodic pivot ends with a 13–16% jump on 3.5 to 5 times normal volume. Small random noise is added. Then 12 more days follow the signal, rising or falling at a rate set for that scenario.</td><td>Screening, backtesting, sizing, and the follow-up alerts after a simulated purchase.</td></tr>
+<tr><td><b>Two deliberately bad series</b></td><td>MOLD has one bar with a negative price. LUMP is in a long downtrend.</td><td>Bad data is dropped, not repaired; broken trends are screened out before any model is asked.</td></tr>
+<tr><td><b>News, filings and events</b> (<code>news.json</code>, <code>filings.json</code>, <code>events.json</code>)</td><td>Written by hand for each scenario, under invented company names such as Cygnet Health and Fluxion Energy: 14 news articles, 15 filings laid out in real section headings (10-Q, 10-K and 8-K), and 4 calendar events.</td><td>Each scenario hides one test, such as a share sale, a one-time tax benefit, a going-concern warning or an FDA date. One article carries a planted instruction, one filing is too old to be used, and one is dated in the future so it only appears when time moves forward.</td></tr>
+<tr><td><b>Pattern history</b></td><td>144 further invented charts, 24 for each of six setups, each given a set chance of success: for example 72% for episodic pivots and 8% for late-stage breakouts. The real screener walks through them day by day and stores 147 patterns.</td><td>The “similar past charts” check, including a setup whose history loses money and is therefore vetoed without asking the model.</td></tr>
+<tr><td><b>Expected answers</b> (<code>expected_verdicts.json</code>)</td><td>Written beside each scenario before any evaluation run.</td><td>Lets the evaluation score keep, downgrade or veto against a fixed answer.</td></tr>
+</tbody></table>
+<p>Because the generator chose every outcome, statistics from this data show that the machinery works. They say nothing about whether any strategy makes money.</p>
+
+<h3>Why these technologies</h3>
+<p><b>Three data stores, because the data comes in three shapes.</b> The architecture document chose specialised stores rather than one database, because filings, chart patterns and the decision record are searched in different ways and have different time rules.</p>
+<table><thead><tr><th style="width:17%">Store</th><th style="width:25%">What it holds</th><th>Why this technology</th></tr></thead><tbody>
+<tr><td><b>Qdrant</b><br>Stores 1 and 3</td><td>Filings and news, split by section into 512-word chunks; and past verdicts with their reasoning, used as precedents.</td><td>This is text searched by meaning, but it must also be filtered strictly. A search must match the ticker, the filing section and a date window, so an old or future filing can never be returned. Qdrant applies these filters as part of the vector search rather than afterwards, and as a server it indexes ticker, section, document type and filing date for this. The same code runs Qdrant embedded on disk inside the program, which suits a laptop, or against a Qdrant server when <code>QDRANT_URL</code> is set. For precedents, it filters by playbook and keeps only trades whose outcome is known and lost money.</td></tr>
+<tr><td><b>LanceDB</b><br>Store 2</td><td>Chart fingerprints: 42 numbers per pattern (20 closes and 20 volumes relative to a reference, daily range and distance from the yearly high), with dates and later returns.</td><td>This is numeric data that behaves like a table, not documents. LanceDB keeps each vector in the same row as its outcome columns, in the Arrow columnar format, and accepts SQL-style filters. That lets one query find the 15 nearest past charts of the same setup whose outcome was already known on the analysis date, which prevents the backtest from seeing the future. It runs inside the Python process with no server, and its files could later be moved to cloud storage.</td></tr>
+<tr><td><b>SQLite</b><br>Ledger and saved state</td><td>Every verdict, human decision, fill and alert; LangGraph's saved threads; and fingerprints of the precedents.</td><td>The record must be exact and permanent, not searched by meaning. SQLite is built into Python, keeps everything in one file and writes each change as a single transaction. The stored fingerprints let Nexus detect a precedent that was edited directly in Qdrant, and drop it before it reaches a prompt.</td></tr>
+</tbody></table>
+<p><b>Text embeddings.</b> The design specifies the BGE Large English 1.5 model, which turns text into 1,024 numbers that reflect its meaning. It is about a 1.2 GB download, so the default is a small built-in stand-in with the same shape that matches shared words rather than meaning. With only 20 short filing chunks in the sample data, word matching is enough for the demonstration. BGE can be switched on with one setting, but it has not been run (section 9).</p>
+
+<p><b>Why Nemotron 3 Nano as the model.</b></p>
+<ul>
+  <li><b>It runs on the user's own computer.</b> Served by Ollama, it needs no account, no API key and no fees, and nothing leaves the laptop. That suits private trading data and the personal-use path described in section 8.</li>
+  <li><b>It handles structured output.</b> NVIDIA released Nemotron 3 Nano as an open model for agent tasks. Through Ollama, its answers can be forced to follow a JSON schema. Nexus uses this to list the real evidence passages as the only quotes the model may choose, which removes misquoting at the source.</li>
+  <li><b>Two sizes of the same model.</b> The 30B version was tried first, but it took about 2 to 5 minutes per stock on the test laptop and was too cautious on good trades. The 4B version takes about 1 to 3 minutes and is a 3 GB download, so it became the default.</li>
+  <li><b>A small model is a fair stress test.</b> If the guardrails hold with a weak reasoner, they do not depend on the model being clever. The results in section 7 confirm both halves of that: the safety checks held, and the model's judgment was the weak point.</li>
+  <li><b>Settings for repeatable runs.</b> Temperature is 0 with a fixed seed, the context window is 16,384 tokens, and each stock has a 15-minute limit. Claude remains supported in the code as a more capable hosted option, but it has not been run live.</li>
+</ul>
+
+<p><b>Why the web interface is Starlette with plain JavaScript.</b></p>
+<ul>
+  <li><b>One process, one language.</b> Starlette is a small Python web framework, served by Uvicorn. The interface calls the same Python code as the command line, so there is no separate service to keep in step and no second toolchain to install.</li>
+  <li><b>No build step and no outside code.</b> The page is plain HTML, CSS and about 42 KB of JavaScript, with charts drawn as SVG by the page's own code. It ships inside the Python package and works offline. A strict Content Security Policy lets the page load only its own files, so no third-party script runs beside trading decisions.</li>
+  <li><b>Local only.</b> There is no login, so the server accepts requests only from the same computer.</li>
+  <li><b>Why a web page at all.</b> The design assumed Telegram as the user's channel. A local page lets a reviewer see the whole process, from analysis to decision to follow-up, without creating bots or keys, and it previews what the Telegram and Discord messages would look like.</li>
+</ul>
 <h3>One trade, step by step</h3>
 <ol>
   <li>The screener finds that the invented stock FLUX rose sharply on heavy volume, a "momentum burst".</li>
@@ -216,6 +252,33 @@
 </ul>
 {{fig_decide}}
 {{fig_track}}
+<h3>Why the project uses invented data: liability</h3>
+<p>Nexus can read real market data through Alpaca and SEC EDGAR, but the evaluation, the demonstration, the repository, this report and the presentation use only invented companies. That was a deliberate decision to avoid liability, not only a convenience. The project is public, so anything it shows about a real company is published. The table lists the risks that real tickers and real data would have created, and how invented data removes each one.</p>
+<table><thead><tr><th style="width:24%">Liability risk with real data</th><th>Why it applies to this project</th><th style="width:30%">How invented data avoids it</th></tr></thead><tbody>
+<tr><td><b>Output that reads as investment advice</b></td><td>Every verdict names a stock, a share count, an entry price and a stop, for example “Buy 390 shares near 51.26”. Published beside a real ticker, that reads as a recommendation to buy a real security. Giving investment advice to others is regulated; in the United States it generally requires registration as an investment adviser.</td><td>No real security is named in any output, so nothing published can be taken as a recommendation.</td></tr>
+<tr><td><b>False statements about real companies</b></td><td>The test scenarios work by planting problems: a going-concern warning, a hidden share sale, earnings inflated by a one-time tax benefit, and a news article carrying a hidden instruction. Attached to a real company, these would be false and damaging claims, and could mislead people who own or trade its shares.</td><td>Every planted problem belongs to a company that does not exist, so no real company or investor can be harmed.</td></tr>
+<tr><td><b>Data licences and copyright</b></td><td>Market data from brokers and exchanges, including Alpaca's, is licensed for the subscriber's own use and generally may not be redistributed. News articles are owned by their publishers. A public repository holding real prices, real news and outputs quoting them could breach those terms.</td><td>The prices, news and filings are generated by the project's own code, so they can be published freely.</td></tr>
+<tr><td><b>Someone relying on an unproven system</b></td><td>Anyone can download the repository. Good-looking results on real stocks could encourage a reader to trade real money with a system whose model missed four warning signs and whose live connections have never been tested.</td><td>Results on invented companies cannot be mistaken for a track record. The interface and report label every result as synthetic.</td></tr>
+<tr><td><b>Leaked keys and account details</b></td><td>Real data needs API keys, and real trading involves a brokerage account. Either could leak into the repository, logs, screenshots or the recorded video.</td><td>The demonstration needs no keys or accounts. The <code>.env</code> file that would hold them is excluded from the repository.</td></tr>
+</tbody></table>
+<p>Invented data also makes the evaluation sound. Each scenario's correct answer was fixed before it was run, whereas with real stocks the “right” verdict is only known afterwards and is easily biased by hindsight.</p>
+<p><b>A note on the ticker labels.</b> The four-letter labels were chosen to suit each scenario, not copied from real listings. Some of them are also the symbols of real listed companies, for example BLDR (Builders FirstSource, NYSE) and ARVN (Arvinas, Nasdaq). In this project the labels refer only to the invented companies and their invented prices, news and filings. Nothing in the code, the report or the presentation describes, or makes any claim about, a real company that uses the same symbol.</p>
+<h3>Risks if real tickers and real data were used</h3>
+<ul>
+  <li><b>Financial loss.</b> The model's judgment is the weak point: all four of its misses were too lenient, and its score was measured on scenarios used for tuning. Nothing shows the system makes money.</li>
+  <li><b>Untested connections.</b> The Alpaca, SEC EDGAR, Telegram and Discord connections have only run against simulated versions.</li>
+  <li><b>Messy data.</b> Real prices include splits, gaps, trading halts and missing bars. Real filings are long, so many would be too large for the local model and end in a veto.</li>
+  <li><b>Wider attack surface.</b> Prompt injection was tested with one planted article; real news feeds contain far more untrusted text.</li>
+  <li><b>Timing.</b> At one to three minutes per stock, prices can move before approval. Nexus refuses an approval after a move of more than 2%, which is safe but limits its use at the market open.</li>
+  <li><b>Privacy.</b> Briefings sent by Telegram or Discord pass through those companies' servers, so trade details would be shared with them.</li>
+</ul>
+<h3>The safe path to real data</h3>
+<ol>
+  <li><b>Keep everything published synthetic.</b> Real data stays on the user's own computer and out of the repository, reports and videos.</li>
+  <li><b>Shadow mode.</b> Record verdicts on real stocks silently for several months, then compare them with what happened.</li>
+  <li><b>Paper trading.</b> Use a broker's paper account, such as Alpaca's, to approve and record trades with simulated money.</li>
+  <li><b>Personal use only.</b> Use Nexus only for the user's own decisions. Offering it to other people, or publishing its picks, would need legal advice first.</li>
+</ol>
 
 <h2 id="s9"><span>9</span>Limitations and next steps</h2>
 <h3>Current limitations</h3>
@@ -232,7 +295,7 @@
   <li><b>Veto clear red flags in code.</b> Going-concern warnings, new share sales and events inside the holding period should not depend on a model's judgment. Simple rules could have addressed at least three of the four misses.</li>
   <li><b>Test on unseen cases.</b> Write new scenarios, or use historical ones, that played no part in tuning the instructions.</li>
   <li><b>Strengthen the debate.</b> Give the Challenger a different or larger model, and measure whether it changes outcomes for the better.</li>
-  <li><b>Run in shadow mode on real data.</b> Record verdicts silently for several months before relying on any of them.</li>
+  <li><b>Run in shadow mode on real data, then paper trade.</b> Record verdicts silently for several months before relying on any of them, keeping real data private as described in section 8.</li>
   <li><b>Reach the user's phone.</b> Test Telegram live, then add WhatsApp. WhatsApp needs a business account, approved message templates and a public web address for replies.</li>
   <li><b>Add an event calendar and semantic search</b> to complete live mode.</li>
 </ol>
