@@ -1,5 +1,9 @@
 # Project Nexus
 
+> ## ▶ [Watch the video presentation and demo](https://youtu.be/hzqQZNelCwE)
+>
+> A walkthrough of the problem, architecture, design decisions and results, followed by a live demo of the system: **https://youtu.be/hzqQZNelCwE**
+
 Nexus is a human-in-the-loop, multi-agent system for researching stock trades. It screens the market for momentum and trend setups, checks their historical edge, sizes the risk, has three agents argue about the evidence, and sends a briefing to a person.
 
 **The code decides every number, the LLM reads and challenges, and the human executes.** No component can place an order.
